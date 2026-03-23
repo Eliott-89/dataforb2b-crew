@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataforb2b-crew"
+version = "0.1.0"
+description = "CrewAI crew for B2B lead intelligence powered by DataForB2B API"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.108.0,<1.0.0",
+    "requests>=2.32.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+dataforb2b_crew = "dataforb2b_crew.main:run"
+train = "dataforb2b_crew.main:train"
+replay = "dataforb2b_crew.main:replay"
+test = "dataforb2b_crew.main:test"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataforb2b_crew"]
+
+[tool.crewai]
+type = "crew"
